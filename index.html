@@ -36,17 +36,16 @@ a{text-decoration:none}
 .step{background:#fff;color:#111;padding:18px;border-radius:12px;flex:1;min-width:200px}
 .step b{font-size:28px}
 .footer{background:#000;color:#ccc;text-align:center;padding:22px 14px;font-size:14px;line-height:1.7}
-.float{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;padding:15px 20px;border-radius:50px;font-weight:900;box-shadow:0 5px 15px rgba(0,0,0,.4);z-index:99}
+.float{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;padding:15px 20px;border-radius:50px;font-weight:900;box-shadow:0 5px 15px rgba(0,0,0,.4);z-index:999;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.float:active{cursor:grabbing}
 @media(max-width:600px){.hero h1{font-size:32px}}
 </style>
 </head>
 <body>
-
 <div class="top">
 <div class="logo">Talent<span>Fix</span> 🔧</div>
 <a class="btn" href="https://wa.me/27681496528?text=Hi%20TalentFix!%20I%20need%20a%20quote%20for%20a%20handyman%20job%20in%20Phoenix">Get a Quote Today</a>
 </div>
-
 <div class="hero">
 <div class="badge">📍 PHOENIX, DURBAN • RELIABLE • AFFORDABLE</div>
 <h1>Your Local Handyman.<br><span>Fixed Right, First Time.</span></h1>
@@ -60,7 +59,6 @@ a{text-decoration:none}
 </div>
 <p style="font-size:13px;color:#94A3B8;margin-top:16px">Send a photo of the job on WhatsApp for a quick quote. No obligation.</p>
 </div>
-
 <div class="section">
 <h2>🏠 Indoor <span>Services</span></h2>
 <p class="sub">Inside your home — fixed, fitted & finished properly.</p>
@@ -75,7 +73,6 @@ a{text-decoration:none}
 <div class="card"><h3>🪟 Curtain Rails, Blinds & Pictures</h3><p>Hanging curtain rails, blinds, pictures, mirrors & shelves.</p></div>
 </div>
 </div>
-
 <div class="section" style="background:#1E293B;border-radius:14px">
 <h2>🌳 Outdoor <span>Services</span></h2>
 <p class="sub">Outside your home — strong, safe & looking good again.</p>
@@ -88,7 +85,6 @@ a{text-decoration:none}
 </div>
 <p style="text-align:center;color:#CBD5E1;margin-top:20px;font-size:14px">Not sure if we do it? Just ask on WhatsApp — if we can fix it, we will.</p>
 </div>
-
 <div class="section">
 <div class="how">
 <h2>How It Works — Easy in 3 Steps</h2>
@@ -101,15 +97,54 @@ a{text-decoration:none}
 <a class="btn" style="background:#0F172A;color:#fff!important;width:100%;max-width:400px" href="https://wa.me/27681496528?text=Hi%20TalentFix!%20I%20need%20a%20quote%20for%20a%20handyman%20job%20in%20Phoenix">Get a Quote Today →</a>
 </div>
 </div>
-
 <div class="footer">
 <b>TalentFix • Phoenix, Durban</b><br>
 Serving Phoenix & Surrounding Areas<br>
 Tap the green button to get your quote on WhatsApp<br>
 © 2026 TalentFix. All rights reserved.
 </div>
-
-<a class="float" href="https://wa.me/27681496528?text=Hi%20TalentFix!%20I%20need%20a%20quote%20for%20a%20handyman%20job%20in%20Phoenix">💬 Get a Quote Today</a>
-
+<a id="dragBtn" class="float" href="https://wa.me/27681496528?text=Hi%20TalentFix!%20I%20need%20a%20quote%20for%20a%20handyman%20job%20in%20Phoenix">💬 Get a Quote Today</a>
+<script>
+const btn = document.getElementById('dragBtn');
+let isDragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+function getPos(e){
+const t = e.touches ? e.touches[0] : e;
+return {x: t.clientX, y: t.clientY};
+}
+function startDrag(e){
+isDragging = true; moved = false;
+const p = getPos(e);
+startX = p.x; startY = p.y;
+const r = btn.getBoundingClientRect();
+startLeft = r.left; startTop = r.top;
+btn.style.left = startLeft + 'px';
+btn.style.top = startTop + 'px';
+btn.style.right = 'auto';
+btn.style.bottom = 'auto';
+}
+function doDrag(e){
+if(!isDragging) return;
+const p = getPos(e);
+const dx = p.x - startX, dy = p.y - startY;
+if(Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+if(moved){
+if(e.cancelable) e.preventDefault();
+let newLeft = startLeft + dx;
+let newTop = startTop + dy;
+newLeft = Math.max(0, Math.min(window.innerWidth - btn.offsetWidth, newLeft));
+newTop = Math.max(0, Math.min(window.innerHeight - btn.offsetHeight, newTop));
+btn.style.left = newLeft + 'px';
+btn.style.top = newTop + 'px';
+}
+}
+function endDrag(e){ isDragging = false; }
+btn.addEventListener('mousedown', startDrag);
+document.addEventListener('mousemove', doDrag);
+document.addEventListener('mouseup', endDrag);
+btn.addEventListener('touchstart', startDrag, {passive:true});
+document.addEventListener('touchmove', doDrag, {passive:false});
+document.addEventListener('touchend', endDrag);
+btn.addEventListener('click', function(e){ if(moved) e.preventDefault(); });
+</script>
 </body>
 </html>
